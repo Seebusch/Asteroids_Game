@@ -21,11 +21,11 @@ class Score:
     def reset(self):
         self.points = 0
 
-    def draw(self, surface, font, level, color=Color("white")):
+    def draw(self, surface, font, level, color=Color("white"), extra_lines=()):
         margin = max(8, round(16 * window_scale(surface)))
         line_gap = max(2, round(4 * window_scale(surface)))
         y = round(margin * 0.75)
-        for line in (f"Score: {self.points}", f"Level: {level}"):
+        for line in (f"Score: {self.points}", f"Level: {level}", *extra_lines):
             text_surface = font.render(line, True, color)
             surface.blit(text_surface, (margin, y))
             y += text_surface.get_height() + line_gap
