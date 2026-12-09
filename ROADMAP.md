@@ -1,6 +1,6 @@
 # Roadmap und To-do
 
-Entwicklungsstand nach v1.0.0. Als Nächstes folgt die Bombe.
+Entwicklungsstand nach v1.0.0. Bombe und Multishot sind implementiert.
 
 ## Bonus-Grundsystem
 
@@ -14,10 +14,10 @@ Entwicklungsstand nach v1.0.0. Als Nächstes folgt die Bombe.
 
 ### Bombe
 
-- [ ] Als einsammelbare Ladung verfügbar machen und eine eigene Auslösetaste festlegen (Vorschlag: `B`).
-- [ ] Eine klar sichtbare Explosion mit einstellbarem Radius und einmaliger Auslösung umsetzen.
-- [ ] Getroffene Asteroiden über denselben Punkte- und Teilungsmechanismus wie Lasertreffer verarbeiten; Mehrfachtreffer derselben Explosion verhindern.
-- [ ] Maximale Ladungen und Drop-Rate so abstimmen, dass Wellen weiterhin eine Herausforderung bleiben.
+- [x] Als einsammelbare Ladung verfügbar machen und eine eigene Auslösetaste festlegen (Vorschlag: `B`).
+- [x] Eine klar sichtbare Explosion mit einstellbarem Radius und einmaliger Auslösung umsetzen.
+- [x] Getroffene Asteroiden über denselben Punkte- und Teilungsmechanismus wie Lasertreffer verarbeiten; Mehrfachtreffer derselben Explosion verhindern.
+- [x] Maximale Ladungen und Drop-Rate so abstimmen, dass Wellen weiterhin eine Herausforderung bleiben.
 
 ### Multishot / Splitshot
 
@@ -34,7 +34,7 @@ Entwicklungsstand nach v1.0.0. Als Nächstes folgt die Bombe.
 
 ## Qualität und Feinschliff
 
-- [ ] Spielparameter wie Drop-Raten, Effektdauer und Explosionradius zentral konfigurieren.
+- [x] Spielparameter wie Drop-Raten, Effektdauer und Explosionradius zentral konfigurieren.
 - [ ] Bonus-Sprites und Effektsounds ergänzen; Lesbarkeit bei verschiedenen Fenstergrößen prüfen.
 - [ ] Ausgewählte Spielregeln automatisiert testen, insbesondere kombinierte Treffer und Levelabschluss.
 - [ ] Abhängigkeiten und Start auf Windows, macOS und Linux prüfen; bei Bedarf ein ausführbares Paket erstellen.
