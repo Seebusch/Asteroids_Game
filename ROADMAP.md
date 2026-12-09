@@ -1,14 +1,14 @@
 # Roadmap und To-do
 
-Stand: v1.0.0. Die folgenden Punkte beschreiben geplante Funktionen; sie sind noch nicht implementiert. Umfang und Reihenfolge können sich während der Entwicklung ändern.
+Entwicklungsstand nach v1.0.0. Als Nächstes folgt die Bombe.
 
-## Nächster Schritt: Bonus-Grundsystem
+## Bonus-Grundsystem
 
-- [ ] Bonusobjekte mit Position, Darstellung, Kollision mit dem Schiff und Bildschirmgrenzen einführen.
-- [ ] Drops nach zerstörten Asteroiden mit konfigurierbarer Wahrscheinlichkeit und begrenzter Anzahl gleichzeitig sichtbarer Boni.
-- [ ] Aktive Effekte und verbleibende Ladungen bzw. Laufzeiten im HUD anzeigen; beim Neustart zuverlässig zurücksetzen.
-- [ ] Ablauf von Boni bei Pause, Levelwechsel, Tod und Fenstergrößenänderung festlegen und umsetzen.
-- [ ] Kollisionen, Aufsammeln und Effektende gezielt testen.
+- [x] Bonusobjekte mit Position, Darstellung, Kollision mit dem Schiff und Bildschirmgrenzen einführen.
+- [x] Drops nach zerstörten Asteroiden mit konfigurierbarer Wahrscheinlichkeit und begrenzter Anzahl gleichzeitig sichtbarer Boni.
+- [x] Aktive Effekte und verbleibende Ladungen bzw. Laufzeiten im HUD anzeigen; beim Neustart zuverlässig zurücksetzen.
+- [x] Ablauf von Boni bei Pause, Levelwechsel, Tod und Fenstergrößenänderung festlegen und umsetzen.
+- [x] Kollisionen, Aufsammeln und Effektende gezielt testen.
 
 ## Erste Boni
 
@@ -21,10 +21,10 @@ Stand: v1.0.0. Die folgenden Punkte beschreiben geplante Funktionen; sie sind no
 
 ### Multishot / Splitshot
 
-- [ ] Zeitlich begrenzten Effekt zum Einsammeln anbieten.
-- [ ] Beim Schießen mehrere Projektile mit definiertem Winkelabstand erzeugen (Vorschlag: drei Schüsse: Mitte und ±15°).
-- [ ] Geschossreichweite, Geschwindigkeit und Sound bei aktivem Effekt prüfen.
-- [ ] Verhalten beim erneuten Einsammeln definieren (Vorschlag: Dauer erneuern, nicht unbegrenzt stapeln).
+- [x] Zeitlich begrenzten Effekt zum Einsammeln anbieten.
+- [x] Beim Schießen mehrere Projektile mit definiertem Winkelabstand erzeugen (Vorschlag: drei Schüsse: Mitte und ±15°).
+- [x] Geschossreichweite, Geschwindigkeit und Sound bei aktivem Effekt prüfen.
+- [x] Verhalten beim erneuten Einsammeln definieren (Vorschlag: Dauer erneuern, nicht unbegrenzt stapeln).
 
 ## Weitere mögliche Boni
 

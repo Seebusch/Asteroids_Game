@@ -37,20 +37,25 @@ class Spaceship(GameObject):
     def move(self, surface):
         self.position = wrap_position(self.position + self.velocity, surface)
 
-    def shoot(self):
+    def shoot(self, multishot=False):
+        angles = (0, -MULTISHOT_ANGLE, MULTISHOT_ANGLE) if multishot else (0,)
+        for angle in angles:
+            self._fire_projectile(self.direction.rotate(angle))
+        self.laser_sound.play()
+
+    def _fire_projectile(self, direction):
         bullet_velocity = (
-            self.direction * BULLET_SPEED * self._scale + self.velocity
+            direction * BULLET_SPEED * self._scale + self.velocity
         )
         bullet = Bullet(self.position, bullet_velocity, self._screen)
         if bullet_velocity.length_squared():
             forward = bullet_velocity.normalize()
         else:
-            forward = Vector2(self.direction)
+            forward = Vector2(direction)
         bullet.position += forward * (
             self.sprite.get_height() / 2 + bullet.sprite.get_height() / 2
         )
         self.create_bullet_callback(bullet)
-        self.laser_sound.play()
 
     def accelerate(self):
         self.velocity += self.direction * ACCELERATION * self._scale

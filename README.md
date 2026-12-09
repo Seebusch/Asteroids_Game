@@ -68,6 +68,8 @@ Schiff und Asteroiden erscheinen nach dem Verlassen des Bildschirmrands auf der 
 | `assets/sounds/` | Audiodateien |
 | `ROADMAP.md` | Geplante Boni und weitere Verbesserungen |
 
-## Geplant
+## Bonus im Entwicklungsstand
 
-Als nächste Erweiterungen sind **Bomben** zum Räumen eines Bereichs und **Multishot / Splitshot** für mehrere Projektile pro Schuss vorgesehen. Die konkrete Umsetzung, Spielbalance und weitere Ideen stehen in der [Roadmap](ROADMAP.md). Diese Boni sind noch nicht Bestandteil von v1.0.0.
+Ein zerstörter Asteroid hinterlässt mit 12 % Wahrscheinlichkeit ein türkisfarbenes Multishot-Symbol. Es können bis zu drei Symbole auf dem Spielfeld liegen. Fliege über ein Symbol, um mit der Leertaste acht Spielsekunden lang drei Laser in einem Fächer (Mitte und ±15°) abzufeuern. Das HUD zeigt die Restdauer. Erneutes Einsammeln setzt sie auf acht Sekunden zurück.
+
+Pause und Wellenübergang frieren die Restdauer ein. Beim Levelwechsel bleibt der aktive Effekt erhalten, herumliegende Symbole verschwinden. Bei Spielende und Neustart verfällt der Bonus.

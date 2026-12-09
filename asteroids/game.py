@@ -1,7 +1,10 @@
+import random
+
 import pygame
 from pygame.math import Vector2
 from pygame.transform import smoothscale
 from models.asteroid import Asteroid
+from models.pickup import MultishotPickup
 from models.spaceship import Spaceship
 from asteroids.constants import (
     LEVEL_ASTEROID_BASE,
@@ -11,6 +14,9 @@ from asteroids.constants import (
     LEVEL_SPEED_MAX,
     LEVEL_SPEED_MIN,
     LEVEL_SPEED_STEP,
+    MAX_PICKUPS,
+    MULTISHOT_DROP_CHANCE,
+    MULTISHOT_FRAMES,
     MIN_ASTEROID_DISTANCE,
     SCREEN_REFERENCE,
     WAVE_CLEAR_FRAMES,
@@ -41,6 +47,8 @@ class AsteroidsGame:
         self._wave_delay = 0
 
         self.asteroids = []
+        self.pickups = []
+        self.multishot_frames = 0
         self.bullets = []
         self.spaceship = None
         self._begin_level(1)
@@ -121,7 +129,7 @@ class AsteroidsGame:
                 and event.type == pygame.KEYDOWN
                 and event.key == pygame.K_SPACE
             ):
-                self.spaceship.shoot()
+                self.spaceship.shoot(multishot=self.multishot_frames > 0)
             elif (
                 event.type in (pygame.VIDEORESIZE, pygame.WINDOWRESIZED)
                 and not self._fullscreen
@@ -140,7 +148,7 @@ class AsteroidsGame:
             self.spaceship.accelerate()
 
     def _get_game_objects(self):
-        game_objects = [*self.asteroids, *self.bullets]
+        game_objects = [*self.pickups, *self.asteroids, *self.bullets]
         if self.spaceship:
             game_objects.append(self.spaceship)
         return game_objects
@@ -150,12 +158,14 @@ class AsteroidsGame:
         self._paused = False
         self._wave_delay = 0
         self.message = ""
+        self.multishot_frames = 0
         self.score.reset()
         self.bullets.clear()
         self.asteroids.clear()
         self._begin_level(1)
 
     def _begin_level(self, level):
+        self.pickups.clear()
         self.level = level
         self.bullets.clear()
         self.asteroids.clear()
@@ -214,10 +224,14 @@ class AsteroidsGame:
         if self.spaceship:
             for asteroid in self.asteroids:
                 if asteroid.collides_with(self.spaceship):
+                    self.pickups.clear()
+                    self.multishot_frames = 0
                     self.spaceship = None
                     self._game_over = True
                     self.message = "You lost!"
                     return
+
+        self._update_pickups()
 
         for bullet in self.bullets[:]:
             for asteroid in self.asteroids[:]:
@@ -226,6 +240,8 @@ class AsteroidsGame:
                     self.asteroids.remove(asteroid)
                     self.bullets.remove(bullet)
                     asteroid.split()
+                    if len(self.pickups) < MAX_PICKUPS and random.random() < MULTISHOT_DROP_CHANCE:
+                        self.pickups.append(MultishotPickup(asteroid.position, self.screen))
                     break
 
         for bullet in self.bullets[:]:
@@ -236,13 +252,24 @@ class AsteroidsGame:
             self.message = f"Level {self.level} cleared!"
             self._wave_delay = WAVE_CLEAR_FRAMES
 
+    def _update_pickups(self):
+        self.multishot_frames = max(0, self.multishot_frames - 1)
+        for pickup in self.pickups[:]:
+            if pickup.collides_with(self.spaceship):
+                self.pickups.remove(pickup)
+                self.multishot_frames = MULTISHOT_FRAMES
+
     def _draw(self):
         self.screen.blit(self.background, (0, 0))
 
         for game_object in self._get_game_objects():
             game_object.draw(self.screen)
 
-        self.score.draw(self.screen, self.score_font, self.level)
+        bonus = ()
+        if self.multishot_frames:
+            seconds = (self.multishot_frames + 59) // 60
+            bonus = (f"Multishot: {seconds}s",)
+        self.score.draw(self.screen, self.score_font, self.level, extra_lines=bonus)
 
         if self._paused:
             print_text(self.screen, "Paused", self.font)
